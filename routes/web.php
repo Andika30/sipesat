@@ -13,6 +13,7 @@ Route::get('/', [AuthController::class, 'index'])->middleware('guest')->name('lo
 Route::post('/auth-login', [AuthController::class, 'authLogin'])->middleware('guest')->name('auth.login');
 
 Route::prefix('admin')->middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::prefix('dashboard')->controller(DashboardController::class)->group(function () {
         Route::get('/', 'index')->name('dashboard');
     });
