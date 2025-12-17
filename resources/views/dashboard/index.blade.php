@@ -1,26 +1,91 @@
+```blade
 @extends('layouts.main')
 
 @section('content')
-    <!--begin::Row-->
-    <div class="row">
-        <!--begin::Col-->
-        <div class="col-lg-3 col-6">
-            <!--begin::Small Box Widget 1-->
-            <div class="small-box text-bg-primary">
-                <div class="inner">
-                    <h3>150</h3>
-                    <p>New Orders</p>
+    <div class="row g-3">
+        <!-- Total -->
+        <div class="col-xl-4 col-md-4 col-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="badge rounded-circle bg-primary p-3">
+                            <i class="bi bi-collection fs-4 text-white"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 text-muted">Total Laporan</h6>
+                        <h4 class="fw-bold mb-0">{{ $total }}</h4>
+                    </div>
                 </div>
-                <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true">
-                    <path
-                        d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z">
-                    </path>
-                </svg>
             </div>
-            <!--end::Small Box Widget 1-->
         </div>
-        <!--end::Col-->
+
+        <!-- Pending -->
+        <div class="col-xl-4 col-md-4 col-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="badge rounded-circle bg-warning p-3">
+                            <i class="bi bi-hourglass-split fs-4 text-white"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 text-muted">Pending</h6>
+                        <h4 class="fw-bold mb-0">{{ $pending }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proses -->
+        <div class="col-xl-4 col-md-4 col-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="badge rounded-circle bg-info p-3">
+                            <i class="bi bi-arrow-repeat fs-4 text-white"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 text-muted">Diproses</h6>
+                        <h4 class="fw-bold mb-0">{{ $proses }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selesai -->
+        <div class="col-xl-4 col-md-4 col-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="badge rounded-circle bg-success p-3">
+                            <i class="bi bi-check-circle fs-4 text-white"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 text-muted">Selesai</h6>
+                        <h4 class="fw-bold mb-0">{{ $selesai }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ditolak -->
+        <div class="col-xl-4 col-md-4 col-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="badge rounded-circle bg-danger p-3">
+                            <i class="bi bi-x-circle fs-4 text-white"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 text-muted">Ditolak</h6>
+                        <h4 class="fw-bold mb-0">{{ $tolak ?? 0 }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <!--end::Row-->
 @endsection
